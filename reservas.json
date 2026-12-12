@@ -1,0 +1,5 @@
+{
+  "instrucciones": "Agrega una línea por reserva o bloqueo dentro de reservas, por ejemplo: { \"llegada\": \"2027-02-05\", \"salida\": \"2027-02-12\" }. Fechas AAAA-MM-DD. La salida es el día en que se van (esa noche queda libre). Separa cada línea con una coma, salvo la última. Este archivo es público: no pongas nombres ni teléfonos.",
+  "reservas": [
+  ]
+}

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://reneperezampuero.github.io/CasaLosTebos/sitemap.xml

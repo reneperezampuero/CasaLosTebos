@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Los Tebos</title>
+<meta name="description" content="Casa Los Tebos: arriendo de casa de playa con piscina exclusiva en Puchuncaví, junto a Costa Quilén. 4 dormitorios, 8 personas, vista al mar, a 100 m de la playa, cerca de Playa Luna, Playa Quirilluca (Quiriyuca), Caleta Horcón y Maitencillo.">
+<meta name="keywords" content="arriendo casa playa Puchuncaví, casa con piscina Puchuncaví, Costa Quilén, Playa Luna, Playa Quirilluca, Playa Quiriyuca, Horcón, Maitencillo, arriendo por día, arriendo vacaciones">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Los Tebos · Casa con piscina y vista al mar en Puchuncaví">
+<meta property="og:description" content="4 dormitorios para 8 personas, piscina exclusiva, quincho y vista al mar, a 100 m de la playa. Revisa la disponibilidad y reserva por WhatsApp.">
+<meta property="og:locale" content="es_CL">
+<meta property="og:url" content="https://reneperezampuero.github.io/CasaLosTebos/">
+<meta property="og:image" content="https://reneperezampuero.github.io/CasaLosTebos/img/vista-previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://reneperezampuero.github.io/CasaLosTebos/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Casa Los Tebos","url":"https://reneperezampuero.github.io/CasaLosTebos/","image":["https://reneperezampuero.github.io/CasaLosTebos/img/piscina-vista-mar.jpg","https://reneperezampuero.github.io/CasaLosTebos/img/living-sofa-vista-mar.jpg","https://reneperezampuero.github.io/CasaLosTebos/img/bahia-desde-acantilado.jpg"],"description":"Casa de playa con piscina de uso exclusivo, quincho y vista al mar, a 100 metros de la playa, junto al Balneario Costa Quilén. Cerca de Playa Luna, Playa Quirilluca (Quiriyuca), Caleta Horcón y Maitencillo.","address":{"@type":"PostalAddress","addressLocality":"Puchuncaví","addressRegion":"Valparaíso","addressCountry":"CL"},"telephone":["+56994337778","+56934519833"],"checkinTime":"15:00","checkoutTime":"11:00","occupancy":{"@type":"QuantitativeValue","maxValue":8},"numberOfBedrooms":4,"numberOfBathroomsTotal":2,"floorSize":{"@type":"QuantitativeValue","value":90,"unitCode":"MTK"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina privada","value":true},{"@type":"LocationFeatureSpecification","name":"Quincho y parrilla","value":true},{"@type":"LocationFeatureSpecification","name":"Portón automático","value":true},{"@type":"LocationFeatureSpecification","name":"Vista al mar","value":true}]}</script>
+<link rel="icon" type="image/png" href="img/sol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf1,#0a1f2b);--ink:light-dark(#10303f,#eaf4f6);--soft:light-dark(#4b6470,#a9c3cb);
+--sea:light-dark(#0b5a78,#0d4258);--sea2:#0a3b52;--sand:light-dark(#f4e2c0,#1a3442);--coral:#ff6b4a;--card:light-dark(#ffffff,#123040);--line:light-dark(#e7d8bb,#24485a);
+--free:light-dark(#e3f4ec,#173f36);--freeink:light-dark(#145c3f,#9fe0c2);--busy:light-dark(#efe6d8,#1d3341);--busyink:light-dark(#a89880,#5d7783)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(30px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+.lead{font-size:19px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--coral);color:#fff;font-weight:700;text-decoration:none;border:0;font-size:17px;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.sm{min-height:44px;padding:0 16px;font-size:15px}
+.btn[aria-disabled=true],.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+nav{position:sticky;top:0;z-index:10;background:var(--sea);color:#fff}
+nav .in{display:flex;align-items:center;gap:20px;min-height:64px;padding-inline:max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;margin-inline-end:auto;text-decoration:none}nav .brand img{height:30px;width:auto}
+nav b{font-family:Outfit,sans-serif;font-size:22px;white-space:nowrap}
+nav .links{display:flex;gap:4px}
+nav .links a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav .links a:hover{background:#ffffff22}
+nav .btn{min-height:42px;padding:0 18px;font-size:15px;flex:none}
+@media(max-width:760px){nav .links{display:none}}
+
+.hero{background:linear-gradient(#bfe7f0,#fde6c8);color:#10303f;padding:0}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding:clamp(32px,5vw,64px) max(5vw,16px) 0;max-width:1340px}
+.hero h1{color:#0a3b52}.hero .lead{color:#2e5260}
+.hero .where{font-weight:700;color:#0b5a78;margin-bottom:10px}
+:root[data-theme=dark] .hero{background:linear-gradient(#0b2433,#2b3d55);color:#eaf4f6}
+:root[data-theme=dark] .hero h1{color:#eaf4f6}:root[data-theme=dark] .hero .lead{color:#c3d8de}:root[data-theme=dark] .hero .where{color:#8fd3e8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .hero{background:linear-gradient(#0b2433,#2b3d55);color:#eaf4f6}:root:not([data-theme=light]) .hero h1{color:#eaf4f6}:root:not([data-theme=light]) .hero .lead{color:#c3d8de}:root:not([data-theme=light]) .hero .where{color:#8fd3e8}}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0 0 36px;padding:0;list-style:none}
+.facts li{font-weight:600}.facts strong{font-family:Outfit,sans-serif;font-size:28px;display:block;line-height:1}
+.art{margin:0 0 clamp(24px,4vw,48px);align-self:center}.art img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:22px;box-shadow:0 20px 50px -20px #0a3b5299}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.art{order:-1;margin-top:0}}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.room{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.room img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
+.room div{padding:18px 20px 20px}.room p{margin:0;color:var(--soft);font-size:16px}
+
+.playa{background:#0b3e55;color:#eaf4f6}
+.pl-hero{margin:0}.pl-hero img{width:100%;height:clamp(260px,52vw,640px);object-fit:cover;object-position:50% 60%;cursor:zoom-in}
+.pl-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.playa h2{color:#fff}.playa .lead{color:#c7dde4}
+.pl-pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(120px,14vw,190px);gap:12px}
+.pl-pics figure{margin:0}.pl-pics .tall{grid-row:span 2;grid-column:span 2}.pl-pics .wide{grid-column:span 2}
+.pl-pics img{width:100%;height:100%;object-fit:cover;border-radius:14px;cursor:zoom-in}
+@media(max-width:900px){.pl-grid{grid-template-columns:1fr}}
+@media(max-width:520px){.pl-pics{grid-template-columns:repeat(2,minmax(0,1fr))}.pl-pics .tall{grid-column:span 2}.pl-pics .wide{grid-column:span 1}}
+.gal{padding-top:clamp(44px,6vw,88px)}
+.gal-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}.gal-head h2{margin:0 auto 0 0}
+.gal-nav{display:flex;gap:8px}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding-bottom:8px;border-radius:16px}
+.car figure{flex:none;margin:0;scroll-snap-align:start;position:relative;height:clamp(260px,42vw,460px)}
+.car img{height:100%;width:auto;max-width:none;border-radius:16px;cursor:zoom-in}
+.car figcaption{position:absolute;left:12px;bottom:12px;background:#06202dcc;color:#fff;font-size:14px;font-weight:600;padding:4px 10px;border-radius:8px}
+.love{margin:0;background:#06202d}.love img{width:100%;height:clamp(260px,48vw,620px);object-fit:cover;object-position:50% 78%}
+dialog#lb{padding:0;border:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
+dialog#lb::backdrop{background:#020b10f2}
+#lb figure{margin:0;height:100%;display:grid;place-items:center;align-content:center;gap:10px;padding:56px 64px}
+#lb img{max-width:100%;max-height:calc(100vh - 140px);border-radius:10px}
+#lb figcaption{color:#fff;font-size:15px}
+#lb .icon{position:fixed;background:#ffffffe6;color:#10303f;border:0}
+.lbx{top:12px;right:12px}.lbp{left:10px;top:50%}.lbn{right:10px;top:50%}
+@media(max-width:600px){#lb figure{padding:56px 8px}.lbp,.lbn{top:auto;bottom:16px}.lbp{left:calc(50% - 54px)}.lbn{right:calc(50% - 54px)}}
+.am{background:var(--sea);color:#fff}.am .lead{color:#cfe6ee}
+.am ul{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 32px}
+.am li{display:flex;gap:12px;align-items:flex-start;padding-block:10px;border-top:1px solid #ffffff2e}
+.am li svg{flex:none;width:26px;height:26px;margin-top:2px}
+
+/* availability */
+.cal-wrap{background:var(--sand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.cal-grid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:900px){.two,.cal-grid{grid-template-columns:1fr}}
+.cal{background:var(--card);border-radius:20px;padding:clamp(16px,2.5vw,28px);border:1px solid var(--line)}
+.cal-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.cal-head .t{margin-inline-end:auto;font-weight:700}
+.icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.icon:disabled{opacity:.35;cursor:default}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.month h3{font-size:18px;margin-bottom:10px}.month h3::first-letter{text-transform:uppercase}
+.wk,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.wk span{font-size:13px;color:var(--soft);font-weight:700;padding-bottom:4px}
+.d{aspect-ratio:1;min-height:36px;border:0;border-radius:10px;font:600 15px/1 "Nunito Sans",sans-serif;background:var(--free);color:var(--freeink);cursor:pointer;padding:0}
+.d:hover{box-shadow:inset 0 0 0 2px var(--freeink)}
+.d.busy{background:var(--busy);color:var(--busyink);text-decoration:line-through;cursor:not-allowed}
+.d.past{background:transparent;color:var(--busyink);cursor:default;box-shadow:none}
+.d.sel{background:var(--coral);color:#fff}
+.d.mid{background:light-dark(#ffd3c7,#5a2f28);color:light-dark(#7a2a17,#ffd3c7)}
+.d.fer{position:relative}.d.fer::after{content:"";position:absolute;left:50%;bottom:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--coral)}.d.sel.fer::after{background:#fff}
+.d.today{outline:2px solid var(--ink);outline-offset:-2px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--soft)}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:6px}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin:0 0 28px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.price b{display:block;font-size:16px}.price span{font-size:14px;color:var(--soft)}
+.price em{display:block;font-style:normal;font-family:Outfit,sans-serif;font-size:32px;line-height:1.1;margin:6px 0 2px}
+.price.hi em{color:var(--coral)}
+.refnote{margin:-14px 0 18px;font-size:15px}
+.ferd{margin:0 0 28px;border:0;padding:0}.ferd summary{font-size:16px}.ferd p{color:var(--soft);font-size:15px}
+#ferList{columns:2 260px;padding-left:1.1em;margin:10px 0 0;font-size:15px;color:var(--soft)}#ferList li{break-inside:avoid;margin-bottom:4px}
+.status{font-size:14px;color:var(--soft);margin:12px 0 0;min-height:1.4em}
+
+form{background:var(--card);border-radius:20px;padding:clamp(20px,3vw,28px);border:1px solid var(--line);display:grid;gap:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:12px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font-size:16px;line-height:1.4;font-family:inherit;min-height:48px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.sum{background:var(--sand);border-radius:14px;padding:16px 18px}
+.sum .big{font-family:Outfit,sans-serif;font-size:26px;line-height:1.15;margin-bottom:4px}
+.sum p{margin:0;font-size:15px;color:var(--soft)}
+.sum .tot{font-family:Outfit,sans-serif;font-size:34px;line-height:1.1;color:var(--ink);margin-top:8px}
+.err{color:var(--coral)!important;font-weight:700}
+.acts2{display:flex;gap:10px;flex-wrap:wrap}
+.msg{font-size:15px;font-weight:600;min-height:1.4em;margin:0}
+.note{font-size:14px;color:var(--soft);margin:0}
+
+.rules ul{padding-left:1.1em;margin:0}.rules li{margin-bottom:8px}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:700;font-size:18px;min-height:32px}
+details p{margin:10px 0 0;color:var(--soft)}
+
+.loc{background:var(--sea2);color:#eaf4f6}.loc .lead{color:#b9d4dc}
+.dist h3{font-size:18px;margin:22px 0 10px;color:#fff}.dist h3:first-child{margin-top:0}
+.dist div{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 10.5em;gap:12px;align-items:center;font-size:16px;margin-bottom:10px}
+.dist i{display:block;height:10px;border-radius:6px;background:#ffffff24}
+.dist i::after{content:"";display:block;height:100%;width:var(--w);background:var(--coral);border-radius:6px}
+.dist b{text-align:end}
+@media(max-width:480px){.dist div{grid-template-columns:minmax(0,1fr) auto}.dist i{grid-column:1/-1;grid-row:2}}
+
+footer{background:#06202d;color:#a9c3cb;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+footer .flogo{height:84px;width:auto;margin-bottom:8px}
+footer b{color:#fff;font-family:Outfit,sans-serif;font-size:20px}
+.sample{font-size:13px;color:#7f9ba5;margin-top:24px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="in">
+    <a class="brand" href="#"><img src="img/sol-blanco.png" alt="" width="512" height="389"><b>Casa Los Tebos</b></a>
+    <div class="links">
+      <a href="#espacios">La casa</a>
+      <a href="#playa">La playa</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#comodidades">Comodidades</a>
+      <a href="#disponibilidad">Tarifas y fechas</a>
+      <a href="#ubicacion">Ubicación</a>
+    </div>
+    <a class="btn" href="#disponibilidad">Reservar</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="in">
+    <div>
+      <p class="where">Puchuncaví · junto a Costa Quilén</p>
+      <h1>Casa con piscina y vista al mar, a 100 metros de la playa</h1>
+      <p class="lead">Living, comedor y cocina integrados mirando al océano, piscina de uso exclusivo y quincho en un terreno de 1.000 m². En una comunidad antigua y familiar, con bajada a la playa a una cuadra.</p>
+      <div class="acts">
+        <a class="btn" href="#disponibilidad">Ver fechas disponibles</a>
+        <a class="btn ghost" href="#espacios">Conocer la casa</a>
+      </div>
+      <ul class="facts">
+        <li><strong>4</strong>dormitorios</li>
+        <li><strong>2</strong>baños completos</li>
+        <li><strong>90 m²</strong>construidos</li>
+        <li><strong>100 m</strong>a la playa</li>
+      </ul>
+    </div>
+    <figure class="art"><img src="img/piscina-vista-mar.jpg" width="1280" height="720" alt="Piscina de Casa Los Tebos con terraza de madera, reposeras y el mar al fondo" fetchpriority="high"></figure>
+  </div>
+</header>
+
+<section class="band" id="espacios">
+  <div class="in">
+    <h2>Una casa pensada para disfrutar en familia</h2>
+    <p class="lead">90 m² construidos en un terreno de 1.000 m², con los espacios comunes mirando al mar y mucho jardín alrededor.</p>
+    <div class="grid" id="rooms"></div>
+  </div>
+</section>
+
+<section class="playa" id="playa">
+  <figure class="pl-hero"><img src="img/bahia-desde-acantilado.jpg" alt="La bahía vista desde el sendero sobre el acantilado, con la playa casi vacía" loading="lazy" data-zoom="bahia-desde-acantilado"></figure>
+  <div class="band">
+    <div class="in pl-grid">
+      <div class="pl-text">
+        <h2>Una playa para descansar y estar en calma</h2>
+        <p class="lead">A 100 metros de la casa baja el sendero a una playa muy poco concurrida. Aquí el lujo es la soledad: la orilla casi vacía, el ruido de las olas y el acantilado como única compañía.</p>
+        <p class="lead">Es una playa que cambia con las estaciones. En verano se cubre completamente de arena, perfecta para tenderse al sol. En invierno el mar se lleva la arena y deja a la vista una playa de piedras pulidas, con otro carácter pero igual de hermosa.</p>
+        <p class="lead">En cualquier época invita a caminatas solitarias por la orilla, sin apuro, hacia Playa Luna, Playa Quirilluca (Quiriyuca) y, más allá, la Caleta Horcón.</p>
+      </div>
+      <div class="pl-pics">
+        <figure class="tall"><img src="img/playa-acantilado-arena.jpg" alt="La playa en verano, cubierta de arena bajo el acantilado" loading="lazy" data-zoom="playa-acantilado-arena"></figure>
+        <figure><img src="img/playa-arena.jpg" alt="Orilla de arena con la bahía al fondo" loading="lazy" data-zoom="playa-arena"></figure>
+        <figure><img src="img/playa-piedras.jpg" alt="La playa en invierno, cubierta de piedras pulidas" loading="lazy" data-zoom="playa-piedras"></figure>
+        <figure><img src="img/playa-acantilado.jpg" alt="Caminata solitaria por la orilla junto al acantilado" loading="lazy" data-zoom="playa-acantilado"></figure>
+        <figure class="wide"><img src="img/atardecer-velero.jpg" alt="Atardecer con un velero frente a la costa" loading="lazy" data-zoom="atardecer-velero"></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band gal" id="galeria">
+  <div class="in">
+    <div class="gal-head">
+      <h2>Galería</h2>
+      <div class="gal-nav">
+        <button class="icon" type="button" id="gPrev" aria-label="Fotos anteriores">‹</button>
+        <button class="icon" type="button" id="gNext" aria-label="Fotos siguientes">›</button>
+      </div>
+    </div>
+    <div class="car" id="car" tabindex="0" aria-label="Fotos de la casa y su entorno"></div>
+  </div>
+</section>
+
+<section class="band am" id="comodidades">
+  <div class="in">
+    <h2>Comodidades</h2>
+    <p class="lead">Todo para una estadía tranquila, con la privacidad de un terreno grande y cerrado.</p>
+    <ul id="amen"></ul>
+  </div>
+</section>
+
+<section class="band cal-wrap" id="disponibilidad">
+  <div class="in">
+    <h2>Disponibilidad y reservas</h2>
+    <p class="lead">Precio por noche para la casa completa, hasta 8 personas. Estadía mínima de 2 noches. Check-in desde las 15:00 y check-out hasta las 11:00.</p>
+    <div class="prices" id="prices"></div>
+    <p class="note refnote">Los valores son referenciales. En algunos casos ofrecemos promociones y precios especiales: escríbenos y conversemos.</p>
+    <details class="ferd"><summary>Cómo cobramos los feriados y fines de semana largos</summary>
+      <p>Si el feriado cae viernes, se cobran a tarifa feriado las noches de viernes, sábado y domingo, y generalmente la noche del jueves es de regalo. Si cae lunes, se cobran sábado, domingo y lunes, y la noche del viernes es de regalo. Si cae martes, se cobran sábado, domingo y martes, y el lunes es de regalo. Si cae miércoles o jueves, solo esa noche va a tarifa feriado y el resto a tarifa baja. Las noches de regalo aplican al reservar también las noches de feriado.</p>
+      <ul id="ferList"></ul>
+    </details>
+    <p class="lead">Elige en el calendario tu día de llegada y tu día de salida. Los días tachados ya están reservados.</p>
+    <div class="cal-grid">
+      <div class="cal">
+        <div class="cal-head">
+          <span class="t" id="calTitle">Calendario</span>
+          <button class="icon" id="prev" type="button" aria-label="Meses anteriores">‹</button>
+          <button class="icon" id="next" type="button" aria-label="Meses siguientes">›</button>
+        </div>
+        <div class="months" id="months"></div>
+        <div class="legend">
+          <span><i style="background:var(--free)"></i>Disponible</span>
+          <span><i style="background:var(--busy)"></i>Reservado</span>
+          <span><i style="background:var(--coral)"></i>Tu selección</span>
+          <span><i style="background:var(--coral);width:6px;height:6px;border-radius:50%;vertical-align:1px"></i>Feriado</span>
+        </div>
+        <p class="status" id="calStatus" role="status">Cargando disponibilidad…</p>
+      </div>
+
+      <form id="req" novalidate>
+        <h3>Solicitar reserva</h3>
+        <div class="sum" id="sum" aria-live="polite"></div>
+        <div class="row">
+          <label for="g">Huéspedes
+            <select id="g"></select>
+          </label>
+          <label for="name">Tu nombre<input id="name" autocomplete="name" placeholder="Nombre y apellido"></label>
+        </div>
+        <label for="note">Mensaje (opcional)<textarea id="note" placeholder="¿Vienen con niños, mascotas, alguna consulta?"></textarea></label>
+        <div class="acts2">
+          <span id="waBtns" style="display:contents"></span>
+          <button type="button" class="btn ghost sm" id="copy">Copiar mensaje</button>
+        </div>
+        <p class="msg" id="msg" role="status"></p>
+        <p class="note">La reserva queda confirmada cuando te respondemos y se marca en el calendario. WhatsApp: <span id="phoneTxt"></span></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="reglas">
+  <div class="in two">
+    <div class="rules">
+      <h2>Reglas de la casa</h2>
+      <ul id="rules"></ul>
+    </div>
+    <div>
+      <h2>Preguntas frecuentes</h2>
+      <div id="faq"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band loc" id="ubicacion">
+  <div class="in two">
+    <div>
+      <h2>Ubicación</h2>
+      <p class="lead">En Puchuncaví, a un costado del Balneario Costa Quilén. Es una comunidad antigua, tranquila y de ambiente familiar, con bajada a la playa a 100 metros de la casa.</p>
+      <p class="lead">A pasos están Playa Quirilluca (también escrita Quiriyuca) y Playa Luna. Caminando por la playa llegas en unos 30 minutos a la Caleta Horcón, con su caleta de pescadores y restaurantes.</p>
+    </div>
+    <div class="dist" id="dist"></div>
+  </div>
+</section>
+
+<section class="love">
+  <img src="img/yo-amo-los-tebos.jpg" alt="Letrero “Yo amo Los Tebos” frente al mar al atardecer" loading="lazy">
+</section>
+
+<footer class="band">
+  <div class="in">
+    <div><img class="flogo" src="img/logo-blanco.png" alt="Casa Los Tebos" width="757" height="468" loading="lazy"><br>Puchuncaví, Región de Valparaíso</div>
+    <div>WhatsApp <span id="phoneFoot"></span></div>
+    <div>Check-in 15:00 · Check-out 11:00</div>
+  </div>
+  </footer>
+
+<dialog id="lb" aria-label="Foto ampliada">
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="icon lbx" type="button" id="lbClose" aria-label="Cerrar">×</button>
+  <button class="icon lbp" type="button" id="lbPrev" aria-label="Foto anterior">‹</button>
+  <button class="icon lbn" type="button" id="lbNext" aria-label="Foto siguiente">›</button>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- datos editables ----------
+const PHONES=[['56994337778','+56 9 9433 7778'],['56934519833','+56 9 3451 9833']];
+const fmt=n=>'$'+Math.round(n).toLocaleString('es-CL');
+// tarifas por noche
+const RATE={alta:130000,festivo:120000,baja:110000};
+// temporada alta: enero, febrero, Navidad (noches del 23, 24 y 25 dic) y Año Nuevo (noches del 30 y 31 dic)
+const HIGH_MONTHS=[0,1];
+const HIGH_DAYS=['12-23','12-24','12-25','12-30','12-31'];
+// feriados nacionales de Chile
+const FERIADOS=[
+ ['2026-12-25','Navidad'],
+ ['2027-01-01','Año Nuevo'],['2027-03-26','Viernes Santo'],['2027-03-27','Sábado Santo'],
+ ['2027-05-01','Día del Trabajo'],['2027-05-21','Glorias Navales'],['2027-06-21','Pueblos Indígenas'],
+ ['2027-06-28','San Pedro y San Pablo'],['2027-07-16','Virgen del Carmen'],['2027-08-15','Asunción de la Virgen'],
+ ['2027-09-17','Fiestas Patrias'],['2027-09-18','Independencia'],['2027-09-19','Glorias del Ejército'],
+ ['2027-10-11','Encuentro de Dos Mundos'],['2027-10-31','Iglesias Evangélicas'],['2027-11-01','Todos los Santos'],
+ ['2027-12-08','Inmaculada Concepción'],['2027-12-25','Navidad']];
+const MAX_GUESTS=8;
+const MIN_NIGHTS=2;
+
+const rooms=[
+  {t:'Living y comedor',d:'Ventanales de piso a techo con vista al mar y salida a la terraza.',i:'living-sofa-vista-mar'},
+  {t:'Cocina totalmente amoblada',d:'Integrada al living, con isla de madera, horno, microondas y refrigerador grande.',i:'cocina'},
+  {t:'Dormitorio principal',d:'Cama king size, clósets y velador a cada lado.',i:'dormitorio-principal'},
+  {t:'Tres dormitorios más',d:'Cada uno con dos camas: espacio cómodo para familias y grupos.',i:'dormitorio-2'},
+  {t:'Dos baños completos',d:'Amplios y completos, para que nadie haga fila en la mañana.',i:'bano'},
+  {t:'Terraza con vista',d:'Un balcón de madera a lo largo de la casa, mirando al océano.',i:'terraza-balcon'},
+  {t:'Piscina de uso exclusivo',d:'Solo para ustedes, con terraza de madera y reposeras.',i:'piscina-reposeras'},
+  {t:'Quincho y parrilla',d:'Parrilla con lavaplatos y mesa de madera nativa para los asados.',i:'quincho-parrilla'}
+];
+const amen=[
+  ['Piscina de uso exclusivo','M3 18c3 2 5 2 8 0s5-2 8 0 3 1 4 1M3 22c3 2 5 2 8 0s5-2 8 0M8 15V5a2 2 0 0 1 4 0M16 15V5a2 2 0 0 1 4 0M8 9h8'],
+  ['Quincho y parrilla','M5 9h16a8 8 0 0 1-16 0zM9 17l-2 5M17 17l2 5M10 5c0-1 1-1 1-2M15 5c0-1 1-1 1-2'],
+  ['Portón automático de acceso','M2 22V8M24 22V8M2 12h22M2 18h22M7 12v6M12 12v6M17 12v6'],
+  ['Terreno de 1.000 m²','M3 21h20M6 21V11l7-6 7 6v10M10 21v-6h6v6'],
+  ['Cocina totalmente amoblada','M4 3h18v20H4zM4 10h18M9 6h.01M13 6h.01M10 15h6'],
+  ['Vista al mar desde los espacios comunes','M2 13s4-6 11-6 11 6 11 6-4 6-11 6S2 13 2 13zM13 16a3 3 0 1 0 0-6 3 3 0 0 0 0 6z'],
+  ['Bajada a la playa a 100 m','M3 20c4-3 8-3 10 0s6 3 10 0M13 3v10M8 8l5 5 5-5'],
+  ['Almacén a 100 m','M3 9l2-5h16l2 5M3 9v12h20V9M3 9h20M10 21v-6h6v6'],
+  ['Juegos infantiles con vista al mar','M4 22V9l5-5 5 5v13M4 13h10M18 22V8M18 8h4M20 8v8M18 16h4']
+];
+const rules=[
+  'Check-in desde las 15:00 y check-out hasta las 11:00.',
+  'Respetar el ambiente familiar de la comunidad: silencio desde las 23:00.',
+  'No se permiten fiestas ni eventos.',
+  'No se fuma dentro de la casa.',
+  'Niños en la piscina siempre bajo supervisión de un adulto.',
+  'Mantener cerrado el portón de acceso.'
+];
+const faq=[
+  ['¿Cómo reservo?','Elige tus fechas en el calendario y envíanos la solicitud por WhatsApp. Te confirmamos y las fechas quedan marcadas como reservadas.'],
+  ['¿La piscina es compartida?','No, es de uso exclusivo para quienes arriendan la casa.'],
+  ['¿Hay que llevar ropa de cama?','Consúltanos al reservar y te contamos qué incluye la casa.'],
+  ['¿Dónde hacer las compras?','Hay un almacén a 100 metros. El Unimarc de Puchuncaví queda a 10 minutos en auto, y Jumbo, Líder y Tottus de Maitencillo a 15 minutos.']
+];
+// [nombre, minutos, texto]
+const walk=[['Bajada a la playa',1,'100 m'],['Almacén',1,'100 m'],['Playa Quirilluca (Quiriyuca)',7,'7 min'],['Playa Luna',10,'10 min · 600 m'],['Caleta Horcón',30,'30 min por la playa']];
+const car=[['Unimarc Puchuncaví',10,'10 min'],['Playa Maitencillo',12,'12 min, carretera nueva'],['Jumbo, Líder y Tottus Maitencillo',15,'15 min']];
+
+
+$('#rooms').innerHTML=rooms.map(r=>`<article class="room"><img src="img/${r.i}.jpg" alt="${r.t}" loading="lazy" data-zoom="${r.i}"><div><h3>${r.t}</h3><p>${r.d}</p></div></article>`).join('');
+$('#amen').innerHTML=amen.map(([t,d])=>`<li><svg viewBox="0 0 26 26" fill="none" stroke="#ff8f6f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>${t}</li>`).join('');
+$('#rules').innerHTML=rules.map(r=>`<li>${r}</li>`).join('');
+$('#faq').innerHTML=faq.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+const photos=[
+  ['piscina-vista-mar','Piscina con vista al mar'],['living-sofa-vista-mar','Living con vista al mar'],['living-vista-mar','Living y comedor'],
+  ['living-cocina-panoramica','Living, comedor y cocina integrados'],['cocina','Cocina'],['cocina-lateral','Cocina con isla de madera'],
+  ['dormitorio-principal','Dormitorio principal'],['dormitorio-principal-noche','Dormitorio principal de noche'],['dormitorio-2','Dormitorio'],
+  ['dormitorio-matrimonial','Dormitorio'],['dormitorio-literas','Dormitorio con literas'],['dormitorio-individual','Dormitorio'],['bano','Baño completo'],
+  ['terraza-balcon','Terraza con vista'],['terraza-vino-vista-mar','Atardecer en la terraza'],['piscina-reposeras','Terraza de la piscina'],
+  ['pergola-piscina','Pérgola junto a la piscina'],['hortensias-piscina','Hortensias del jardín'],['quincho-terraza','Quincho y terraza'],
+  ['quincho-parrilla','Parrilla del quincho'],['mesa-quincho','Mesa del quincho'],['juegos-infantiles','Juegos infantiles con vista al mar'],
+  ['casa-exterior','La casa y el terreno'],['bahia-desde-acantilado','La bahía desde el sendero'],['playa-acantilado-arena','La playa en verano: arena bajo el acantilado'],
+  ['playa-arena','Playa a pasos de la casa'],['playa-acantilado','Caminata solitaria por la orilla'],['playa-piedras','La playa en invierno: piedras pulidas'],
+  ['atardecer-velero','Atardecer frente a la casa'],['yo-amo-los-tebos','Yo amo Los Tebos']];
+$('#car').innerHTML=photos.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy" data-zoom="${f}"><figcaption>${c}</figcaption></figure>`).join('');
+const carEl=$('#car');
+const step=dir=>carEl.scrollBy({left:dir*carEl.clientWidth*0.8,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+$('#gPrev').addEventListener('click',()=>step(-1));$('#gNext').addEventListener('click',()=>step(1));
+carEl.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+// visor de fotos
+const lb=$('#lb');let li=0;
+const show=i=>{li=(i+photos.length)%photos.length;$('#lbImg').src='img/'+photos[li][0]+'.jpg';$('#lbImg').alt=photos[li][1];$('#lbCap').textContent=photos[li][1]};
+document.addEventListener('click',e=>{const im=e.target.closest('img[data-zoom]');if(!im)return;const i=photos.findIndex(p=>p[0]===im.dataset.zoom);show(i<0?0:i);try{lb.showModal()}catch{lb.setAttribute('open','')}});
+$('#lbClose').addEventListener('click',()=>lb.close());$('#lbPrev').addEventListener('click',()=>show(li-1));$('#lbNext').addEventListener('click',()=>show(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+const bars=(arr,max)=>arr.map(([n,m,t])=>`<div><span>${n}</span><i style="--w:${Math.max(3,m/max*100)}%"></i><b>${t}</b></div>`).join('');
+$('#dist').innerHTML=`<h3>Caminando</h3>${bars(walk,30)}<h3>En auto</h3>${bars(car,30)}`;
+$('#g').innerHTML=Array.from({length:MAX_GUESTS},(_,i)=>`<option${i===3?' selected':''}>${i+1}</option>`).join('');
+$('#phoneTxt').textContent=PHONES.map(p=>p[1]).join(' · ');$('#phoneFoot').textContent=PHONES.map(p=>p[1]).join(' · ');
+$('#waBtns').innerHTML=PHONES.map((p,i)=>`<a class="btn${i?' ghost sm':''} wa" href="#" target="_blank" rel="noopener" aria-disabled="true" data-n="${p[0]}">${i?'WhatsApp '+p[1]:'Enviar por WhatsApp'}</a>`).join('');
+$('#prices').innerHTML=[['Temporada alta','Navidad, Año Nuevo, enero y febrero',RATE.alta,1],['Feriados y fines de semana largos','Noche de regalo en los fines de semana largos',RATE.festivo],['Temporada baja','Resto del año',RATE.baja]].map(([t,d,v,h])=>`<div class="price${h?' hi':''}"><b>${t}</b><em>${fmt(v)}</em><span>${d} · por noche</span></div>`).join('');
+
+// ---------- fechas ----------
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=v=>{const [y,m,d]=v.split('-').map(Number);return new Date(y,m-1,d)};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const nice=d=>d.toLocaleDateString('es-CL',{weekday:'short',day:'numeric',month:'short'});
+const niceY=d=>d.toLocaleDateString('es-CL',{day:'numeric',month:'short',year:'numeric'});
+const today=new Date();today.setHours(0,0,0,0);
+const todayS=iso(today);
+{const dias=['dom','lun','mar','mié','jue','vie','sáb'];
+document.getElementById('ferList').innerHTML=FERIADOS.filter(f=>f[0]>=iso(new Date())).map(([f,n])=>{const d=parse(f);return `<li><b>${d.getDate()} ${d.toLocaleDateString('es-CL',{month:'short'})}</b> (${dias[d.getDay()]}) · ${n}</li>`}).join('');}
+const FER=new Set(FERIADOS.map(f=>f[0]));
+const isHigh=d=>HIGH_MONTHS.includes(d.getMonth())||HIGH_DAYS.includes(iso(d).slice(5));
+// noches (día en que empieza la noche) con tarifa feriado y noches de regalo
+// vie: vie+sáb+dom, jueves gratis · lun: sáb+dom+lun, viernes gratis · mar: sáb+dom+mar, lunes gratis · otro día: solo ese día
+const FEST=new Set(),GIFT=new Set();
+for(const [f] of FERIADOS){
+  const d=parse(f),w=d.getDay();
+  const plan={5:[[0,1,2],-1],1:[[-2,-1,0],-3],2:[[-3,-2,0],-1]}[w]||[[0],null];
+  for(const o of plan[0])FEST.add(iso(addD(d,o)));
+  if(plan[1]!==null)GIFT.add(iso(addD(d,plan[1])));
+}
+for(const g of FEST)GIFT.delete(g);
+// tarifa de la noche que empieza el día d; las noches de regalo valen solo si la estadía incluye noches de feriado cercanas
+function rateOf(d,stay){
+  const s=iso(d);
+  if(isHigh(d))return['alta',RATE.alta];
+  if(FEST.has(s))return['festivo',RATE.festivo];
+  if(GIFT.has(s)&&stay.some(x=>FEST.has(x)&&Math.abs(parse(x)-d)<=4*864e5))return['gratis',0];
+  return['baja',RATE.baja];
+}
+
+let bookings=[];      // {id,in,out,tipo}
+let selA=null,selB=null; // ISO strings: llegada, salida
+let view=new Date(today.getFullYear(),today.getMonth(),1);
+let busy=new Set();   // noches ocupadas (ISO)
+
+function rebuildBusy(){
+  busy=new Set();
+  for(const b of bookings){
+    if(typeof b.in!=='string'||typeof b.out!=='string')continue;
+    for(let d=parse(b.in);iso(d)<b.out;d=addD(d,1))busy.add(iso(d));
+  }
+}
+const rangeFree=(a,b)=>{for(let d=parse(a);iso(d)<b;d=addD(d,1))if(busy.has(iso(d)))return false;return true};
+
+function monthHTML(first){
+  const y=first.getFullYear(),m=first.getMonth();
+  const name=first.toLocaleDateString('es-CL',{month:'long',year:'numeric'});
+  const lead=(first.getDay()+6)%7;
+  const n=new Date(y,m+1,0).getDate();
+  let cells='<span></span>'.repeat(lead);
+  for(let i=1;i<=n;i++){
+    const s=`${y}-${pad(m+1)}-${pad(i)}`;
+    let c='d',dis=false,lab='disponible';
+    if(s<todayS){c+=' past';dis=true;lab='pasado'}
+    else if(busy.has(s)){c+=' busy';lab='reservado'}
+    if(s===todayS)c+=' today';
+    if(FER.has(s)){c+=' fer';lab+=', feriado'}
+    if(selA&&s===selA)c+=' sel';
+    else if(selB&&s===selB)c+=' sel';
+    else if(selA&&selB&&s>selA&&s<selB)c+=' mid';
+    cells+=`<button type="button" class="${c}" data-d="${s}" ${dis?'disabled':''} aria-label="${i} de ${name}, ${lab}">${i}</button>`;
+  }
+  return `<div class="month"><h3>${name}</h3><div class="wk"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div><div class="days">${cells}</div></div>`;
+}
+function drawCal(){
+  const m2=new Date(view.getFullYear(),view.getMonth()+1,1);
+  $('#months').innerHTML=monthHTML(view)+monthHTML(m2);
+  $('#prev').disabled=view<=new Date(today.getFullYear(),today.getMonth(),1);
+}
+$('#prev').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);drawCal()});
+$('#next').addEventListener('click',()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);drawCal()});
+
+const msg=$('#msg');
+$('#months').addEventListener('click',e=>{
+  const b=e.target.closest('.d');if(!b||b.disabled)return;
+  const s=b.dataset.d;msg.textContent='';
+  if(!selA||selB||s<=selA){
+    // nueva llegada: la noche de llegada debe estar libre
+    if(busy.has(s)){msg.textContent='Ese día ya está reservado. Elige un día disponible para llegar.';return}
+    selA=s;selB=null;
+  }else{
+    if(!rangeFree(selA,s)){msg.textContent='Hay noches reservadas entre esas fechas. Elige otra salida.';return}
+    selB=s;
+  }
+  drawCal();update();
+});
+
+// ---------- solicitud ----------
+let text='';
+function update(){
+  const s=$('#sum'),was=document.querySelectorAll('.wa');
+  text='';was.forEach(w=>{w.setAttribute('aria-disabled','true');w.href='#'});
+  if(!selA){s.innerHTML='<div class="big">Elige tu llegada</div><p>Toca un día disponible en el calendario.</p>';return}
+  if(!selB){s.innerHTML=`<div class="big">Llegada: ${nice(parse(selA))}</div><p>Ahora toca el día de salida.</p>`;return}
+  const a=parse(selA),b=parse(selB),n=Math.round((b-a)/864e5);
+  const g=$('#g').value,name=$('#name').value.trim(),note=$('#note').value.trim();
+  const warn=n<MIN_NIGHTS?`<p class="err">La estadía mínima es de ${MIN_NIGHTS} noches.</p>`:'';
+  let tot=0;const cnt={};
+  const stay=Array.from({length:n},(_,i)=>iso(addD(a,i)));
+  for(const x of stay){const [k,v]=rateOf(parse(x),stay);tot+=v;cnt[k]=(cnt[k]||0)+1}
+  const names={alta:'temporada alta',festivo:'feriado',baja:'temporada baja',gratis:'noche de regalo'};
+  const det=Object.entries(cnt).map(([k,c])=>k==='gratis'?`${c} noche${c>1?'s':''} de regalo`:`${c} × ${fmt(RATE[k])} (${names[k]})`).join(' + ');
+  s.innerHTML=`<div class="big">${nice(a)} → ${nice(b)}</div><p>${n} noche${n>1?'s':''} · ${g} huésped${g>1?'es':''}</p><div class="tot">${fmt(tot)}</div><p>${det}</p><p>Valor referencial: puede haber promociones o precios especiales.</p>${warn}`;
+  if(warn)return;
+  text=`Hola! Quiero reservar Casa Los Tebos.\nLlegada: ${niceY(a)} (desde las 15:00)\nSalida: ${niceY(b)} (hasta las 11:00)\nNoches: ${n}\nHuéspedes: ${g}\nTotal estimado (referencial): ${fmt(tot)}`+(name?`\nNombre: ${name}`:'')+(note?`\nMensaje: ${note}`:'');
+  was.forEach(w=>{w.href='https://wa.me/'+w.dataset.n+'?text='+encodeURIComponent(text);w.setAttribute('aria-disabled','false')});
+}
+['input','change'].forEach(ev=>$('#req').addEventListener(ev,update));
+$('#req').addEventListener('submit',e=>e.preventDefault());
+$('#waBtns').addEventListener('click',e=>{if(e.target.closest('.wa')&&!text){e.preventDefault();msg.textContent='Primero elige llegada y salida en el calendario.'}});
+$('#copy').addEventListener('click',async()=>{
+  if(!text){msg.textContent='Primero elige llegada y salida en el calendario.';return}
+  try{await navigator.clipboard.writeText(text);msg.textContent='Mensaje copiado.'}catch{msg.textContent='No se pudo copiar automáticamente.'}
+});
+
+drawCal();update();
+
+// ---------- reservas (archivo reservas.json) ----------
+const status=$('#calStatus');
+fetch('reservas.json?v='+Date.now(),{cache:'no-store'})
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(data=>{
+    const list=Array.isArray(data)?data:(data.reservas||[]);
+    bookings=list.filter(b=>b&&/^\d{4}-\d{2}-\d{2}$/.test(b.llegada||'')&&/^\d{4}-\d{2}-\d{2}$/.test(b.salida||'')&&b.salida>b.llegada).map(b=>({in:b.llegada,out:b.salida}));
+    rebuildBusy();
+    if(selA&&busy.has(selA)){selA=null;selB=null}else if(selA&&selB&&!rangeFree(selA,selB)){selB=null}
+    drawCal();update();
+    status.textContent='Disponibilidad actualizada.';
+  })
+  .catch(()=>{status.textContent='No pudimos cargar las reservas. Consúltanos por WhatsApp para confirmar una fecha.'});
+}
+</script>
+</body>
+</html>
