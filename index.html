@@ -570,7 +570,7 @@ drawCal();update();
 
 // ---------- reservas: Google Calendar + archivo reservas.json ----------
 const GCAL_ID='a7e4b3d6a1ea32a2bfefd0598f91f05e9806d1ea672eb7e58c7bab42540ad40b@group.calendar.google.com';
-const GCAL_KEY='';  // clave de API de Google (restringida a este sitio)
+const GCAL_KEY='AIzaSyBJ_MjI_aRW_WMXRuA1CNTEvxHOikoLt5E';  // clave de API de Google (restringida a este sitio)
 const status=$('#calStatus');
 const isoD=/^\d{4}-\d{2}-\d{2}$/;
 // fecha y hora en Chile de un instante
@@ -589,16 +589,26 @@ function loadJson(){
     return list.filter(b=>b&&isoD.test(b.llegada||'')&&isoD.test(b.salida||'')&&b.salida>b.llegada).map(b=>({in:b.llegada,out:b.salida}));
   }).catch(()=>[]);
 }
-function loadGcal(){
-  if(!GCAL_KEY)return Promise.resolve({ok:true,list:[]});
-  const min=new Date(today),max=addD(today,550);
+// Google entrega como máximo ~2,5 meses por consulta: se pide en tramos de 60 días y se unen
+function gcalChunk(min,max){
   return fetch('https://www.googleapis.com/calendar/v3/freeBusy?key='+encodeURIComponent(GCAL_KEY),{
     method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({timeMin:min.toISOString(),timeMax:max.toISOString(),timeZone:'America/Santiago',items:[{id:GCAL_ID}]})
   }).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
     const c=d.calendars&&d.calendars[GCAL_ID];
     if(!c||(c.errors&&c.errors.length))throw new Error('calendar');
-    return{ok:true,list:(c.busy||[]).map(busyToStay).filter(Boolean)};
+    return c.busy||[];
+  });
+}
+function loadGcal(){
+  if(!GCAL_KEY)return Promise.resolve({ok:true,list:[]});
+  const parts=[];
+  for(let k=0;k<9;k++)parts.push(gcalChunk(addD(today,k*60),addD(today,(k+1)*60)));
+  return Promise.all(parts).then(all=>{
+    const iv=all.flat().map(b=>[Date.parse(b.start),Date.parse(b.end)]).filter(x=>x[1]>x[0]).sort((a,b)=>a[0]-b[0]);
+    const merged=[];
+    for(const x of iv){const m=merged[merged.length-1];if(m&&x[0]<=m[1])m[1]=Math.max(m[1],x[1]);else merged.push(x)}
+    return{ok:true,list:merged.map(([a,b])=>busyToStay({start:a,end:b})).filter(Boolean)};
   }).catch(()=>({ok:false,list:[]}));
 }
 Promise.all([loadGcal(),loadJson()]).then(([g,j])=>{

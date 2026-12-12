@@ -4,22 +4,17 @@ Sitio web de Casa Los Tebos, casa de playa con piscina en Puchuncaví.
 
 ## Cómo marcar una reserva en el calendario
 
-1. Entra a este repositorio en github.com y abre el archivo `reservas.json`.
-2. Toca el ícono del lápiz (Edit) arriba a la derecha.
-3. Agrega una línea por reserva dentro de `"reservas": [ ... ]`, por ejemplo:
+Las reservas se anotan en el calendario de Google **"Reservas Casa Los Tebos"** (compartido entre los administradores). El sitio lo lee y marca esos días como ocupados en uno o dos minutos. Los visitantes solo ven "ocupado": nunca nombres ni detalles.
 
-   ```json
-   { "llegada": "2027-02-05", "salida": "2027-02-12", "nota": "reserva" },
-   ```
+- **Reserva:** crea un evento desde el día de llegada a las 15:00 hasta el día de salida a las 11:00. El día de salida queda libre para el siguiente huésped.
+- **Bloqueo** (uso propio, mantención): evento de "todo el día" que cubra esos días.
+- El evento debe quedar como **Ocupado** (lo normal). Si se marca "Disponible", el sitio no lo cuenta.
+- Si un evento termina después de las 15:00, esa noche también se marca ocupada.
 
-   - Fechas en formato AAAA-MM-DD.
-   - `salida` es el día en que se van: esa noche queda libre para el siguiente huésped.
-   - Todas las líneas llevan una coma al final, **menos la última**.
-   - La `nota` es opcional. Ojo: este archivo es público, así que no pongas nombres, teléfonos ni datos privados.
-4. Toca **Commit changes**. En uno o dos minutos el calendario del sitio se actualiza.
+### Respaldo: archivo reservas.json
 
-Para borrar una reserva, elimina su línea (y revisa que la última no quede con coma).
+Si alguna vez el calendario no está disponible, también se pueden anotar fechas en `reservas.json` (lápiz → agregar `{ "llegada": "2027-02-05", "salida": "2027-02-12" }` → Commit changes). El sitio suma ambas fuentes.
 
 ## Cambiar precios, feriados o teléfonos
 
-Están al inicio del código en `index.html` (busca `RATE`, `FERIADOS` y `PHONES`).
+Están al inicio del código en `index.html` (busca `RATE`, `FERIADOS` y `PHONES`). La conexión con el calendario está en `GCAL_ID` y `GCAL_KEY`.
