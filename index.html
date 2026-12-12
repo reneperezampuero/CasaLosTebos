@@ -568,19 +568,46 @@ $('#copy').addEventListener('click',async()=>{
 
 drawCal();update();
 
-// ---------- reservas (archivo reservas.json) ----------
+// ---------- reservas: Google Calendar + archivo reservas.json ----------
+const GCAL_ID='a7e4b3d6a1ea32a2bfefd0598f91f05e9806d1ea672eb7e58c7bab42540ad40b@group.calendar.google.com';
+const GCAL_KEY='';  // clave de API de Google (restringida a este sitio)
 const status=$('#calStatus');
-fetch('reservas.json?v='+Date.now(),{cache:'no-store'})
-  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
-  .then(data=>{
+const isoD=/^\d{4}-\d{2}-\d{2}$/;
+// fecha y hora en Chile de un instante
+const clFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+function clParts(t){const o={};for(const x of clFmt.formatToParts(new Date(t)))o[x.type]=x.value;return{d:`${o.year}-${o.month}-${o.day}`,h:+o.hour}}
+// un bloque ocupado [inicio, fin) -> noches ocupadas: desde el día de inicio hasta el día de fin
+// (si termina después de las 15:00, esa noche también queda ocupada)
+function busyToStay(b){
+  const a=clParts(b.start),z=clParts(b.end);
+  let out=z.d;if(z.h>=15)out=iso(addD(parse(z.d),1));
+  return out>a.d?{in:a.d,out}:null;
+}
+function loadJson(){
+  return fetch('reservas.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{reservas:[]}).then(data=>{
     const list=Array.isArray(data)?data:(data.reservas||[]);
-    bookings=list.filter(b=>b&&/^\d{4}-\d{2}-\d{2}$/.test(b.llegada||'')&&/^\d{4}-\d{2}-\d{2}$/.test(b.salida||'')&&b.salida>b.llegada).map(b=>({in:b.llegada,out:b.salida}));
-    rebuildBusy();
-    if(selA&&busy.has(selA)){selA=null;selB=null}else if(selA&&selB&&!rangeFree(selA,selB)){selB=null}
-    drawCal();update();
-    status.textContent='Disponibilidad actualizada.';
-  })
-  .catch(()=>{status.textContent='No pudimos cargar las reservas. Consúltanos por WhatsApp para confirmar una fecha.'});
+    return list.filter(b=>b&&isoD.test(b.llegada||'')&&isoD.test(b.salida||'')&&b.salida>b.llegada).map(b=>({in:b.llegada,out:b.salida}));
+  }).catch(()=>[]);
+}
+function loadGcal(){
+  if(!GCAL_KEY)return Promise.resolve({ok:true,list:[]});
+  const min=new Date(today),max=addD(today,550);
+  return fetch('https://www.googleapis.com/calendar/v3/freeBusy?key='+encodeURIComponent(GCAL_KEY),{
+    method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({timeMin:min.toISOString(),timeMax:max.toISOString(),timeZone:'America/Santiago',items:[{id:GCAL_ID}]})
+  }).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+    const c=d.calendars&&d.calendars[GCAL_ID];
+    if(!c||(c.errors&&c.errors.length))throw new Error('calendar');
+    return{ok:true,list:(c.busy||[]).map(busyToStay).filter(Boolean)};
+  }).catch(()=>({ok:false,list:[]}));
+}
+Promise.all([loadGcal(),loadJson()]).then(([g,j])=>{
+  bookings=[...g.list,...j];
+  rebuildBusy();
+  if(selA&&busy.has(selA)){selA=null;selB=null}else if(selA&&selB&&!rangeFree(selA,selB)){selB=null}
+  drawCal();update();
+  status.textContent=g.ok?'Disponibilidad actualizada.':'No pudimos cargar todas las reservas. Consúltanos por WhatsApp para confirmar una fecha.';
+});
 }
 </script>
 </body>
