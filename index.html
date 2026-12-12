@@ -560,7 +560,20 @@ function update(){
 }
 ['input','change'].forEach(ev=>$('#req').addEventListener(ev,update));
 $('#req').addEventListener('submit',e=>e.preventDefault());
-$('#waBtns').addEventListener('click',e=>{if(e.target.closest('.wa')&&!text){e.preventDefault();msg.textContent='Primero elige llegada y salida en el calendario.'}});
+// Registro automático de la solicitud en Google Calendar (calendario "Solicitudes Los Tebos").
+// Pega aquí la URL de la aplicación web de Apps Script (termina en /exec). Vacía = desactivado.
+const SOLICITUD_URL='';
+let lastSent='';
+function registrar(n){
+  if(!SOLICITUD_URL||!text)return;
+  const total=$('#sum .tot')?.textContent||'';
+  const d={llegada:selA,salida:selB,huespedes:$('#g').value,nombre:$('#name').value.trim(),mensaje:$('#note').value.trim(),total,whatsapp:n};
+  const k=[d.llegada,d.salida,d.huespedes,d.nombre].join('|');if(k===lastSent)return;lastSent=k;
+  const body=JSON.stringify(d);
+  try{if(navigator.sendBeacon&&navigator.sendBeacon(SOLICITUD_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return}catch{}
+  fetch(SOLICITUD_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
+}
+$('#waBtns').addEventListener('click',e=>{const w=e.target.closest('.wa');if(!w)return;if(!text){e.preventDefault();msg.textContent='Primero elige llegada y salida en el calendario.';return}registrar('+'+w.dataset.n)});
 $('#copy').addEventListener('click',async()=>{
   if(!text){msg.textContent='Primero elige llegada y salida en el calendario.';return}
   try{await navigator.clipboard.writeText(text);msg.textContent='Mensaje copiado.'}catch{msg.textContent='No se pudo copiar automáticamente.'}

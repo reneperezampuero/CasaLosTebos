@@ -18,3 +18,11 @@ Si alguna vez el calendario no está disponible, también se pueden anotar fecha
 ## Cambiar precios, feriados o teléfonos
 
 Están al inicio del código en `index.html` (busca `RATE`, `FERIADOS` y `PHONES`). La conexión con el calendario está en `GCAL_ID` y `GCAL_KEY`.
+
+## Registro automático de solicitudes
+
+`apps-script/solicitudes.gs` es un script de Google Apps Script. Cuando un visitante pincha
+"Enviar por WhatsApp", el sitio le envía la solicitud y el script crea un evento
+"PENDIENTE – nombre" en el calendario "Solicitudes Los Tebos" y avisa por correo a los administradores.
+Para confirmar una reserva, se cambia el evento al calendario "Reservas Los Tebos".
+La URL del script se pega en `SOLICITUD_URL` dentro de `index.html`.
