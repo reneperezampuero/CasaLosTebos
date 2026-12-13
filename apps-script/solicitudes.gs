@@ -134,3 +134,14 @@ function probar() {
   });
   console.log(JSON.stringify(r));
 }
+
+/** Si el calendario "Solicitudes Los Tebos" no aparece, ejecuta esta función: lo deja visible y muestra datos para revisar. */
+function mostrarCalendario() {
+  const cal = calendarioSolicitudes();
+  cal.setHidden(false);
+  cal.setSelected(true);
+  const eventos = cal.getEvents(new Date(), new Date(Date.now() + 90 * 864e5));
+  console.log('Cuenta: ' + Session.getEffectiveUser().getEmail());
+  console.log('Calendario: ' + cal.getName() + ' | eventos próximos: ' + eventos.length);
+  eventos.forEach((e) => console.log(' - ' + e.getTitle() + ' | ' + e.getStartTime()));
+}
