@@ -111,7 +111,7 @@ function registrarSolicitud(d) {
 function calendarioSolicitudes() {
   const lista = CalendarApp.getCalendarsByName(NOMBRE_CALENDARIO_SOLICITUDES);
   if (lista.length) return lista[0];
-  return CalendarApp.createCalendar(NOMBRE_CALENDARIO_SOLICITUDES, { timeZone: ZONA, color: CalendarApp.Color.YELLOW });
+  return CalendarApp.createCalendar(NOMBRE_CALENDARIO_SOLICITUDES, { timeZone: ZONA, color: CalendarApp.Color.YELLOW, selected: true, hidden: false });
 }
 
 function limpiar(v, max) {
