@@ -562,7 +562,7 @@ function update(){
 $('#req').addEventListener('submit',e=>e.preventDefault());
 // Registro automático de la solicitud en Google Calendar (calendario "Solicitudes Los Tebos").
 // Pega aquí la URL de la aplicación web de Apps Script (termina en /exec). Vacía = desactivado.
-const SOLICITUD_URL='';
+const SOLICITUD_URL='https://script.google.com/macros/s/AKfycbyfryGuB3ju6YLRyK3NwBo2SHB9NU4fjYIRW6Ll6SBWKqrMFsr4OzS30tfoKXfHCfDyZA/exec';
 let lastSent='';
 function registrar(n){
   if(!SOLICITUD_URL||!text)return;
