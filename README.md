@@ -6,10 +6,10 @@ Sitio web de Casa Los Tebos, casa de playa con piscina en Puchuncaví.
 
 Las reservas se anotan en el calendario de Google **"Reservas Casa Los Tebos"** (compartido entre los administradores). El sitio lo lee y marca esos días como ocupados en uno o dos minutos. Los visitantes solo ven "ocupado": nunca nombres ni detalles.
 
-- **Reserva:** crea un evento desde el día de llegada a las 15:00 hasta el día de salida a las 11:00. El día de salida queda libre para el siguiente huésped.
+- **Reserva:** crea un evento desde el día de llegada en la mañana (por ejemplo 09:00) hasta el día de salida a las 12:00. El día de salida queda bloqueado para aseo y mantención: el siguiente huésped puede llegar a la mañana siguiente.
 - **Bloqueo** (uso propio, mantención): evento de "todo el día" que cubra esos días.
 - El evento debe quedar como **Ocupado** (lo normal). Si se marca "Disponible", el sitio no lo cuenta.
-- Si un evento termina después de las 15:00, esa noche también se marca ocupada.
+- Un evento de "todo el día" bloquea exactamente los días que cubre.
 
 ### Respaldo: archivo reservas.json
 

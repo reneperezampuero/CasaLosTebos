@@ -46,8 +46,8 @@ function registrarSolicitud(d) {
   // --- validar datos ---
   const fecha = /^\d{4}-\d{2}-\d{2}$/;
   if (!fecha.test(d.llegada || '') || !fecha.test(d.salida || '')) return { ok: false, error: 'fechas inválidas' };
-  const llegada = Utilities.parseDate(d.llegada + ' 15:00', ZONA, 'yyyy-MM-dd HH:mm');
-  const salida = Utilities.parseDate(d.salida + ' 11:00', ZONA, 'yyyy-MM-dd HH:mm');
+  const llegada = Utilities.parseDate(d.llegada + ' 09:00', ZONA, 'yyyy-MM-dd HH:mm');
+  const salida = Utilities.parseDate(d.salida + ' 12:00', ZONA, 'yyyy-MM-dd HH:mm');
   const noches = Math.round((salida - llegada) / 864e5);
   if (noches < 1 || noches > MAX_NOCHES) return { ok: false, error: 'rango inválido' };
   if (llegada.getTime() < Date.now() - 2 * 864e5) return { ok: false, error: 'fecha pasada' };
@@ -72,18 +72,21 @@ function registrarSolicitud(d) {
   // --- revisar si las fechas ya están tomadas ---
   let aviso = '';
   const reservas = CalendarApp.getCalendarById(ID_CALENDARIO_RESERVAS);
-  if (reservas && reservas.getEvents(llegada, salida).length) {
+  // el día de salida se reserva para aseo: se revisa desde el inicio del día de llegada hasta el fin del día de salida
+  const desde = Utilities.parseDate(d.llegada + ' 00:00', ZONA, 'yyyy-MM-dd HH:mm');
+  const hasta = Utilities.parseDate(d.salida + ' 23:59', ZONA, 'yyyy-MM-dd HH:mm');
+  if (reservas && reservas.getEvents(desde, hasta).length) {
     aviso = '⚠ OJO: estas fechas ya se cruzan con una reserva confirmada.';
   }
   const cal = calendarioSolicitudes();
-  const otras = cal.getEvents(llegada, salida).length;
+  const otras = cal.getEvents(desde, hasta).length;
   if (otras) aviso += (aviso ? '\n' : '') + '⚠ Hay ' + otras + ' otra(s) solicitud(es) pendiente(s) para fechas que se cruzan.';
 
   // --- crear el evento pendiente ---
   const fmt = (f) => Utilities.formatDate(f, ZONA, 'EEEE dd/MM/yyyy');
   const detalle =
-    'Llegada: ' + fmt(llegada) + ' (15:00)\n' +
-    'Salida: ' + fmt(salida) + ' (11:00)\n' +
+    'Llegada: ' + fmt(llegada) + ' (en la mañana, hora a coordinar)\n' +
+    'Salida: ' + fmt(salida) + ' (hasta las 12:00)\n' +
     'Noches: ' + noches + '\n' +
     'Huéspedes: ' + huespedes + '\n' +
     'Total estimado: ' + (total || '-') + '\n' +

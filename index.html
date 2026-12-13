@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://reneperezampuero.github.io/CasaLosTebos/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Casa Los Tebos","url":"https://reneperezampuero.github.io/CasaLosTebos/","image":["https://reneperezampuero.github.io/CasaLosTebos/img/piscina-vista-mar.jpg","https://reneperezampuero.github.io/CasaLosTebos/img/living-sofa-vista-mar.jpg","https://reneperezampuero.github.io/CasaLosTebos/img/bahia-desde-acantilado.jpg"],"description":"Casa de playa con piscina de uso exclusivo, quincho y vista al mar, a 100 metros de la playa, junto al Balneario Costa Quilén. Cerca de Playa Luna, Playa Quirilluca (Quiriyuca), Caleta Horcón y Maitencillo.","address":{"@type":"PostalAddress","addressLocality":"Puchuncaví","addressRegion":"Valparaíso","addressCountry":"CL"},"telephone":["+56994337778","+56934519833"],"checkinTime":"15:00","checkoutTime":"11:00","occupancy":{"@type":"QuantitativeValue","maxValue":8},"numberOfBedrooms":4,"numberOfBathroomsTotal":2,"floorSize":{"@type":"QuantitativeValue","value":90,"unitCode":"MTK"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina privada","value":true},{"@type":"LocationFeatureSpecification","name":"Quincho y parrilla","value":true},{"@type":"LocationFeatureSpecification","name":"Portón automático","value":true},{"@type":"LocationFeatureSpecification","name":"Vista al mar","value":true}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VacationRental","name":"Casa Los Tebos","url":"https://reneperezampuero.github.io/CasaLosTebos/","image":["https://reneperezampuero.github.io/CasaLosTebos/img/piscina-vista-mar.jpg","https://reneperezampuero.github.io/CasaLosTebos/img/living-sofa-vista-mar.jpg","https://reneperezampuero.github.io/CasaLosTebos/img/bahia-desde-acantilado.jpg"],"description":"Casa de playa con piscina de uso exclusivo, quincho y vista al mar, a 100 metros de la playa, junto al Balneario Costa Quilén. Cerca de Playa Luna, Playa Quirilluca (Quiriyuca), Caleta Horcón y Maitencillo.","address":{"@type":"PostalAddress","addressLocality":"Puchuncaví","addressRegion":"Valparaíso","addressCountry":"CL"},"telephone":["+56994337778","+56934519833"],"checkinTime":"09:00","checkoutTime":"12:00","occupancy":{"@type":"QuantitativeValue","maxValue":8},"numberOfBedrooms":4,"numberOfBathroomsTotal":2,"floorSize":{"@type":"QuantitativeValue","value":90,"unitCode":"MTK"},"amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina privada","value":true},{"@type":"LocationFeatureSpecification","name":"Quincho y parrilla","value":true},{"@type":"LocationFeatureSpecification","name":"Portón automático","value":true},{"@type":"LocationFeatureSpecification","name":"Vista al mar","value":true}]}</script>
 <link rel="icon" type="image/png" href="img/sol.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -261,7 +261,7 @@ footer b{color:#fff;font-family:Outfit,sans-serif;font-size:20px}
 <section class="band cal-wrap" id="disponibilidad">
   <div class="in">
     <h2>Disponibilidad y reservas</h2>
-    <p class="lead">Precio por noche para la casa completa, hasta 8 personas. Estadía mínima de 2 noches. Check-in desde las 15:00 y check-out hasta las 11:00.</p>
+    <p class="lead">Precio por noche para la casa completa, hasta 8 personas. Estadía mínima de 2 noches. Check-in durante la mañana, en horario a coordinar, y check-out hasta las 12:00.</p>
     <div class="prices" id="prices"></div>
     <p class="note refnote">Los valores son referenciales. En algunos casos ofrecemos promociones y precios especiales: escríbenos y conversemos.</p>
     <details class="ferd"><summary>Cómo cobramos los feriados y fines de semana largos</summary>
@@ -339,7 +339,7 @@ footer b{color:#fff;font-family:Outfit,sans-serif;font-size:20px}
   <div class="in">
     <div><img class="flogo" src="img/logo-blanco.png" alt="Casa Los Tebos" width="757" height="468" loading="lazy"><br>Puchuncaví, Región de Valparaíso</div>
     <div>WhatsApp <span id="phoneFoot"></span></div>
-    <div>Check-in 15:00 · Check-out 11:00</div>
+    <div>Check-in en la mañana · Check-out 12:00</div>
   </div>
   </footer>
 
@@ -397,7 +397,8 @@ const amen=[
   ['Juegos infantiles con vista al mar','M4 22V9l5-5 5 5v13M4 13h10M18 22V8M18 8h4M20 8v8M18 16h4']
 ];
 const rules=[
-  'Check-in desde las 15:00 y check-out hasta las 11:00.',
+  'Check-in durante la mañana, en horario a coordinar. Check-out hasta las 12:00.',
+  'No funcionamos como hotel: la tarde del día de salida queda para aseo y mantención, y el siguiente huésped llega a la mañana siguiente.',
   'Respetar el ambiente familiar de la comunidad: silencio desde las 23:00.',
   'No se permiten fiestas ni eventos.',
   'No se fuma dentro de la casa.',
@@ -490,10 +491,11 @@ function rebuildBusy(){
   busy=new Set();
   for(const b of bookings){
     if(typeof b.in!=='string'||typeof b.out!=='string')continue;
-    for(let d=parse(b.in);iso(d)<b.out;d=addD(d,1))busy.add(iso(d));
+    for(let d=parse(b.in);iso(d)<=b.out;d=addD(d,1))busy.add(iso(d)); // el día de salida queda para aseo
   }
 }
-const rangeFree=(a,b)=>{for(let d=parse(a);iso(d)<b;d=addD(d,1))if(busy.has(iso(d)))return false;return true};
+// la estadía usa desde el día de llegada hasta el día de salida (incluido)
+const rangeFree=(a,b)=>{for(let d=parse(a);iso(d)<=b;d=addD(d,1))if(busy.has(iso(d)))return false;return true};
 
 function monthHTML(first){
   const y=first.getFullYear(),m=first.getMonth();
@@ -532,7 +534,7 @@ $('#months').addEventListener('click',e=>{
     if(busy.has(s)){msg.textContent='Ese día ya está reservado. Elige un día disponible para llegar.';return}
     selA=s;selB=null;
   }else{
-    if(!rangeFree(selA,s)){msg.textContent='Hay noches reservadas entre esas fechas. Elige otra salida.';return}
+    if(!rangeFree(selA,s)){msg.textContent='Hay días reservados entre esas fechas (o ese día ya está ocupado). Elige otra salida.';return}
     selB=s;
   }
   drawCal();update();
@@ -555,7 +557,7 @@ function update(){
   const det=Object.entries(cnt).map(([k,c])=>k==='gratis'?`${c} noche${c>1?'s':''} de regalo`:`${c} × ${fmt(RATE[k])} (${names[k]})`).join(' + ');
   s.innerHTML=`<div class="big">${nice(a)} → ${nice(b)}</div><p>${n} noche${n>1?'s':''} · ${g} huésped${g>1?'es':''}</p><div class="tot">${fmt(tot)}</div><p>${det}</p><p>Valor referencial: puede haber promociones o precios especiales.</p>${warn}`;
   if(warn)return;
-  text=`Hola! Quiero reservar Casa Los Tebos.\nLlegada: ${niceY(a)} (desde las 15:00)\nSalida: ${niceY(b)} (hasta las 11:00)\nNoches: ${n}\nHuéspedes: ${g}\nTotal estimado (referencial): ${fmt(tot)}`+(name?`\nNombre: ${name}`:'')+(note?`\nMensaje: ${note}`:'');
+  text=`Hola! Quiero reservar Casa Los Tebos.\nLlegada: ${niceY(a)} (en la mañana, hora a coordinar)\nSalida: ${niceY(b)} (hasta las 12:00)\nNoches: ${n}\nHuéspedes: ${g}\nTotal estimado (referencial): ${fmt(tot)}`+(name?`\nNombre: ${name}`:'')+(note?`\nMensaje: ${note}`:'');
   was.forEach(w=>{w.href='https://wa.me/'+w.dataset.n+'?text='+encodeURIComponent(text);w.setAttribute('aria-disabled','false')});
 }
 ['input','change'].forEach(ev=>$('#req').addEventListener(ev,update));
@@ -587,14 +589,14 @@ const GCAL_KEY='AIzaSyBJ_MjI_aRW_WMXRuA1CNTEvxHOikoLt5E';  // clave de API de Go
 const status=$('#calStatus');
 const isoD=/^\d{4}-\d{2}-\d{2}$/;
 // fecha y hora en Chile de un instante
-const clFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
-function clParts(t){const o={};for(const x of clFmt.formatToParts(new Date(t)))o[x.type]=x.value;return{d:`${o.year}-${o.month}-${o.day}`,h:+o.hour}}
-// un bloque ocupado [inicio, fin) -> noches ocupadas: desde el día de inicio hasta el día de fin
-// (si termina después de las 15:00, esa noche también queda ocupada)
+const clFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Santiago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+function clParts(t){const o={};for(const x of clFmt.formatToParts(new Date(t)))o[x.type]=x.value;return{d:`${o.year}-${o.month}-${o.day}`,h:+o.hour,m:+o.minute}}
+// un bloque ocupado [inicio, fin) -> días ocupados: desde el día de inicio hasta el día de fin, incluido
+// (el día de salida queda para aseo). Si termina justo a las 00:00 (evento de día completo), el último día es el anterior.
 function busyToStay(b){
   const a=clParts(b.start),z=clParts(b.end);
-  let out=z.d;if(z.h>=15)out=iso(addD(parse(z.d),1));
-  return out>a.d?{in:a.d,out}:null;
+  let out=z.d;if(z.h===0&&z.m===0)out=iso(addD(parse(z.d),-1));
+  return out>=a.d?{in:a.d,out}:null;
 }
 function loadJson(){
   return fetch('reservas.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{reservas:[]}).then(data=>{
