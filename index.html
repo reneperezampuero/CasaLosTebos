@@ -571,17 +571,41 @@ $('#req').addEventListener('submit',e=>e.preventDefault());
 // Registro automático de la solicitud en Google Calendar (calendario "Solicitudes Los Tebos").
 // Pega aquí la URL de la aplicación web de Apps Script (termina en /exec). Vacía = desactivado.
 const SOLICITUD_URL='https://script.google.com/macros/s/AKfycbyfryGuB3ju6YLRyK3NwBo2SHB9NU4fjYIRW6Ll6SBWKqrMFsr4OzS30tfoKXfHCfDyZA/exec';
+// Captcha (Cloudflare Turnstile): protege el registro de solicitudes contra robots.
+// Pega aquí la "clave del sitio" de Turnstile. Vacía = sin captcha.
+const TURNSTILE_SITEKEY='';
+let captchaToken='',captchaOk=!TURNSTILE_SITEKEY,captchaId=null;
+if(TURNSTILE_SITEKEY){
+  const box=document.createElement('div');box.id='captcha';box.style.minHeight='65px';
+  $('#req .acts2').before(box);
+  window.tsReady=()=>{captchaId=turnstile.render('#captcha',{sitekey:TURNSTILE_SITEKEY,language:'es',
+    callback:t=>{captchaToken=t;captchaOk=true;if(/robot|verificación/.test(msg.textContent))msg.textContent=''},
+    'expired-callback':()=>{captchaToken='';captchaOk=false},
+    'error-callback':()=>{captchaToken='';captchaOk=true}});};   // si el captcha falla, no se bloquea WhatsApp
+  const sc=document.createElement('script');
+  sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=tsReady';sc.async=true;
+  sc.onerror=()=>{captchaOk=true};
+  document.head.appendChild(sc);
+  setTimeout(()=>{if(!window.turnstile)captchaOk=true},10000);
+}
 let lastSent='';
+const reqKey=()=>[selA,selB,$('#g').value,$('#name').value.trim()].join('|');
 function registrar(n){
   if(!SOLICITUD_URL||!text)return;
+  const k=reqKey();if(k===lastSent)return;lastSent=k;
   const total=$('#sum .tot')?.textContent||'';
-  const d={llegada:selA,salida:selB,huespedes:$('#g').value,nombre:$('#name').value.trim(),mensaje:$('#note').value.trim(),total,whatsapp:n};
-  const k=[d.llegada,d.salida,d.huespedes,d.nombre].join('|');if(k===lastSent)return;lastSent=k;
+  const d={llegada:selA,salida:selB,huespedes:$('#g').value,nombre:$('#name').value.trim(),mensaje:$('#note').value.trim(),total,whatsapp:n,captcha:captchaToken};
   const body=JSON.stringify(d);
+  if(captchaId!==null){captchaToken='';captchaOk=false;try{turnstile.reset(captchaId)}catch{captchaOk=true}}
   try{if(navigator.sendBeacon&&navigator.sendBeacon(SOLICITUD_URL,new Blob([body],{type:'text/plain;charset=utf-8'})))return}catch{}
   fetch(SOLICITUD_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body}).catch(()=>{});
 }
-$('#waBtns').addEventListener('click',e=>{const w=e.target.closest('.wa');if(!w)return;if(!text){e.preventDefault();msg.textContent='Primero elige llegada y salida en el calendario.';return}registrar('+'+w.dataset.n)});
+$('#waBtns').addEventListener('click',e=>{
+  const w=e.target.closest('.wa');if(!w)return;
+  if(!text){e.preventDefault();msg.textContent='Primero elige llegada y salida en el calendario.';return}
+  if(!captchaOk&&reqKey()!==lastSent){e.preventDefault();msg.textContent='Espera un momento: falta la verificación "No soy un robot" de arriba.';return}
+  registrar('+'+w.dataset.n);
+});
 $('#copy').addEventListener('click',async()=>{
   if(!text){msg.textContent='Primero elige llegada y salida en el calendario.';return}
   try{await navigator.clipboard.writeText(text);msg.textContent='Mensaje copiado.'}catch{msg.textContent='No se pudo copiar automáticamente.'}

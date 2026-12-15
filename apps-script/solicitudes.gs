@@ -24,6 +24,9 @@ const ZONA = 'America/Santiago';
 const MAX_HUESPEDES = 8;
 const MAX_NOCHES = 60;
 const MAX_SOLICITUDES_POR_HORA = 30;
+// Captcha: la "clave secreta" de Cloudflare Turnstile se guarda en
+// Configuración del proyecto → Propiedades del script → TURNSTILE_SECRET (no en el código).
+const DOMINIOS_SITIO = ['casalostebos.cl', 'www.casalostebos.cl'];
 
 /** Abrir la URL del script en el navegador muestra este mensaje (sirve para probar). */
 function doGet() {
@@ -34,6 +37,8 @@ function doGet() {
 function doPost(e) {
   try {
     const d = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const secreto = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+    if (secreto && !captchaValido(secreto, d.captcha)) return responder({ ok: false, error: 'captcha' });
     const r = registrarSolicitud(d);
     return responder(r);
   } catch (err) {
@@ -109,6 +114,30 @@ function registrarSolicitud(d) {
     });
   }
   return { ok: true };
+}
+
+/** Verifica con Cloudflare que el visitante resolvió el captcha. */
+function captchaValido(secreto, token) {
+  if (!token || String(token).length > 2048) return false;
+  const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post', payload: { secret: secreto, response: String(token) }, muteHttpExceptions: true,
+  });
+  let j = {};
+  try { j = JSON.parse(res.getContentText()); } catch (err) { return false; }
+  return j.success === true && (!j.hostname || DOMINIOS_SITIO.indexOf(j.hostname) >= 0);
+}
+
+/** Ejecuta esta función después de guardar TURNSTILE_SECRET para comprobar que quedó bien. */
+function probarCaptcha() {
+  const secreto = PropertiesService.getScriptProperties().getProperty('TURNSTILE_SECRET');
+  if (!secreto) { console.log('Falta la propiedad TURNSTILE_SECRET.'); return; }
+  const res = UrlFetchApp.fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+    method: 'post', payload: { secret: secreto, response: 'prueba' }, muteHttpExceptions: true,
+  });
+  const j = JSON.parse(res.getContentText());
+  const codigos = j['error-codes'] || [];
+  if (codigos.indexOf('invalid-input-secret') >= 0) console.log('La clave secreta NO es válida: revísala.');
+  else console.log('Clave secreta correcta. (Respuesta de prueba: ' + codigos.join(', ') + ')');
 }
 
 function calendarioSolicitudes() {
