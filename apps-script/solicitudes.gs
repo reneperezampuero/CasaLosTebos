@@ -3,9 +3,10 @@
  *
  * Cada vez que alguien pincha "Enviar por WhatsApp" en el sitio, este script:
  *   1. Crea un evento "PENDIENTE – nombre" en el calendario "Solicitudes Los Tebos".
- *   2. Manda un correo a los administradores con los datos.
- * Las fechas NO se bloquean en el sitio hasta que ustedes muevan el evento
- * al calendario "Reservas Los Tebos".
+ *   2. Manda un correo a los administradores con los datos y los botones
+ *      "Aceptar reserva" y "Rechazar".
+ * Al aceptar, la reserva pasa sola al calendario "Reservas Los Tebos" y las fechas
+ * se bloquean en el sitio. Al rechazar, la solicitud se elimina.
  *
  * Lo único que hay que cambiar está en CONFIGURACIÓN.
  */
@@ -18,6 +19,9 @@ const CORREOS_ADMIN = [
 const NOMBRE_CALENDARIO_SOLICITUDES = 'Solicitudes Los Tebos';
 const ID_CALENDARIO_RESERVAS =
   'a7e4b3d6a1ea32a2bfefd0598f91f05e9806d1ea672eb7e58c7bab42540ad40b@group.calendar.google.com';
+// URL de esta aplicación web (Implementar → Gestionar implementaciones). Se usa en los botones Aceptar/Rechazar.
+const URL_APP =
+  'https://script.google.com/macros/s/AKfycbyfryGuB3ju6YLRyK3NwBo2SHB9NU4fjYIRW6Ll6SBWKqrMFsr4OzS30tfoKXfHCfDyZA/exec';
 // ==========================================================
 
 const ZONA = 'America/Santiago';
@@ -28,8 +32,20 @@ const MAX_SOLICITUDES_POR_HORA = 30;
 // Configuración del proyecto → Propiedades del script → TURNSTILE_SECRET (no en el código).
 const DOMINIOS_SITIO = ['casalostebos.cl', 'www.casalostebos.cl'];
 
-/** Abrir la URL del script en el navegador muestra este mensaje (sirve para probar). */
-function doGet() {
+/**
+ * Sin parámetros: muestra un mensaje (sirve para probar que está publicado).
+ * Con ?accion=aceptar|rechazar&id=...&t=...: página para aceptar o rechazar una solicitud.
+ */
+function doGet(e) {
+  const p = (e && e.parameter) || {};
+  if (p.accion) {
+    try {
+      return paginaAccion(p);
+    } catch (err) {
+      console.error(err);
+      return pagina('Ocurrió un error', '<p>No se pudo completar la acción. Inténtalo de nuevo en unos minutos.</p>');
+    }
+  }
   return ContentService.createTextOutput('Casa Los Tebos: el registro de solicitudes está funcionando.');
 }
 
@@ -98,22 +114,143 @@ function registrarSolicitud(d) {
     'Nombre: ' + nombre + '\n' +
     (mensaje ? 'Mensaje: ' + mensaje + '\n' : '') +
     (telefono ? 'Escribió al WhatsApp: ' + telefono + '\n' : '') +
-    (aviso ? '\n' + aviso + '\n' : '') +
-    '\nPara CONFIRMAR: abre este evento, cambia el calendario a "Reservas Los Tebos" ' +
-    'y quita "PENDIENTE" del título.\nSi no se concreta: elimina el evento.';
-  const titulo = 'PENDIENTE – ' + nombre + ' (' + huespedes + ' pers.)';
-  cal.createEvent(titulo, llegada, salida, { description: detalle });
+    (aviso ? '\n' + aviso + '\n' : '');
+  const titulo = PREFIJO_PENDIENTE + nombre + ' (' + huespedes + ' pers.)';
+  const ev = cal.createEvent(titulo, llegada, salida, { description: detalle });
+  const urlAceptar = enlaceAccion('aceptar', ev.getId());
+  const urlRechazar = enlaceAccion('rechazar', ev.getId());
+  ev.setDescription(detalle + MARCA_ACCIONES +
+    '✅ ACEPTAR la reserva: ' + urlAceptar + '\n\n❌ RECHAZAR la solicitud: ' + urlRechazar);
 
   // --- avisar por correo ---
   const destinatarios = CORREOS_ADMIN.filter((c) => c.indexOf('@') > 0 && c.indexOf('correo-administrador') !== 0);
   if (destinatarios.length) {
+    const boton = (url, texto, color) =>
+      '<a href="' + url + '" style="display:inline-block;padding:12px 22px;margin:0 8px 8px 0;border-radius:24px;' +
+      'background:' + color + ';color:#fff;font-weight:bold;text-decoration:none;font-family:Arial,sans-serif">' + texto + '</a>';
     MailApp.sendEmail({
       to: destinatarios.join(','),
       subject: 'Nueva solicitud Casa Los Tebos: ' + nombre + ' · ' + d.llegada + ' → ' + d.salida,
-      body: 'Llegó una nueva solicitud desde el sitio web. El cliente debería estar escribiéndoles por WhatsApp.\n\n' + detalle,
+      body: 'Llegó una nueva solicitud desde el sitio web. El cliente debería estar escribiéndoles por WhatsApp.\n\n' +
+        detalle + '\nACEPTAR la reserva: ' + urlAceptar + '\nRECHAZAR la solicitud: ' + urlRechazar,
+      htmlBody: '<div style="font-family:Arial,sans-serif;font-size:15px;color:#1d3446">' +
+        '<p>Llegó una nueva solicitud desde el sitio web. El cliente debería estar escribiéndoles por WhatsApp.</p>' +
+        '<p style="white-space:pre-line;background:#f6efe2;padding:14px;border-radius:10px">' + esc(detalle.trim()) + '</p>' +
+        '<p>Cuando hayan conversado con el cliente:</p>' +
+        boton(urlAceptar, '✅ Aceptar reserva', '#2e7d4f') + boton(urlRechazar, '❌ Rechazar', '#b5523b') +
+        '<p style="color:#667;font-size:13px">Al aceptar, la reserva pasa al calendario "Reservas Los Tebos" y las fechas ' +
+        'se bloquean en el sitio. Se pide una confirmación antes de hacer el cambio.</p></div>',
     });
   }
   return { ok: true };
+}
+
+// ===================== ACEPTAR / RECHAZAR =====================
+const PREFIJO_PENDIENTE = 'PENDIENTE – ';
+const MARCA_ACCIONES = '\n——————————\n';
+
+/** Clave privada para firmar los enlaces (se crea sola la primera vez). */
+function claveEnlaces() {
+  const props = PropertiesService.getScriptProperties();
+  let k = props.getProperty('CLAVE_ENLACES');
+  if (!k) { k = Utilities.getUuid() + Utilities.getUuid(); props.setProperty('CLAVE_ENLACES', k); }
+  return k;
+}
+function firma(accion, id) {
+  const bytes = Utilities.computeHmacSha256Signature(accion + '|' + id, claveEnlaces());
+  return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, '').slice(0, 32);
+}
+function enlaceAccion(accion, id) {
+  return URL_APP + '?accion=' + accion + '&id=' + encodeURIComponent(id) + '&t=' + firma(accion, id);
+}
+
+function paginaAccion(p) {
+  const accion = p.accion === 'aceptar' ? 'aceptar' : p.accion === 'rechazar' ? 'rechazar' : '';
+  const id = String(p.id || '').slice(0, 300);
+  if (!accion || !id || String(p.t || '') !== firma(accion, id)) {
+    return pagina('Enlace no válido', '<p>Este enlace no es válido o está incompleto.</p>');
+  }
+  const cal = calendarioSolicitudes();
+  const ev = cal.getEventById(id);
+  if (!ev) {
+    return pagina('Solicitud ya procesada', '<p>Esta solicitud ya fue aceptada o rechazada (o se eliminó del calendario).</p>' +
+      '<p>Revisa el calendario "Reservas Los Tebos".</p>');
+  }
+  const nombre = ev.getTitle().replace(PREFIJO_PENDIENTE, '');
+  const fechas = fechaCorta(ev.getStartTime()) + ' → ' + fechaCorta(ev.getEndTime());
+  const info = '<p class="det"><b>' + esc(nombre) + '</b><br>' + esc(fechas) + '</p>';
+
+  // Primer paso: pedir confirmación (los revisores automáticos de correo abren enlaces, pero no pinchan botones).
+  if (p.confirmar !== '1') {
+    const choque = accion === 'aceptar' ? reservasQueChocan(ev) : [];
+    const aviso = choque.length
+      ? '<p class="warn">⚠ Estas fechas se cruzan con: ' + choque.map(esc).join(', ') + '. Revisa antes de aceptar.</p>' : '';
+    const titulo = accion === 'aceptar' ? '¿Aceptar esta reserva?' : '¿Rechazar esta solicitud?';
+    const texto = accion === 'aceptar' ? 'Sí, aceptar reserva' : 'Sí, rechazar';
+    return pagina(titulo, info + aviso +
+      '<form method="get" action="' + URL_APP + '" target="_top">' +
+      '<input type="hidden" name="accion" value="' + accion + '">' +
+      '<input type="hidden" name="id" value="' + esc(id) + '">' +
+      '<input type="hidden" name="t" value="' + esc(p.t) + '">' +
+      '<input type="hidden" name="confirmar" value="1">' +
+      '<button class="' + accion + '">' + texto + '</button></form>');
+  }
+
+  // Segundo paso: hacer el cambio (con candado, por si los dos administradores pinchan a la vez).
+  const lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    const actual = cal.getEventById(id);
+    if (!actual) return pagina('Solicitud ya procesada', '<p>Otro administrador ya la procesó.</p>');
+    if (accion === 'rechazar') {
+      actual.deleteEvent();
+      return pagina('Solicitud rechazada', info + '<p>La solicitud se eliminó del calendario.</p>');
+    }
+    const reservas = CalendarApp.getCalendarById(ID_CALENDARIO_RESERVAS);
+    const descripcion = (actual.getDescription() || '').split(MARCA_ACCIONES)[0].trim() +
+      '\n\nAceptada el ' + Utilities.formatDate(new Date(), ZONA, 'dd/MM/yyyy HH:mm') + '.';
+    reservas.createEvent(nombre, actual.getStartTime(), actual.getEndTime(), { description: descripcion });
+    actual.deleteEvent();
+    return pagina('Reserva confirmada ✅', info +
+      '<p>Quedó en el calendario "Reservas Los Tebos". En unos minutos esas fechas aparecen bloqueadas en el sitio.</p>' +
+      '<p>Recuerda avisarle al cliente por WhatsApp.</p>');
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+/** Reservas confirmadas que se cruzan con la solicitud (contando el día de salida para aseo). */
+function reservasQueChocan(ev) {
+  const reservas = CalendarApp.getCalendarById(ID_CALENDARIO_RESERVAS);
+  if (!reservas) return [];
+  const dia = (f) => Utilities.formatDate(f, ZONA, 'yyyy-MM-dd');
+  const desde = Utilities.parseDate(dia(ev.getStartTime()) + ' 00:00', ZONA, 'yyyy-MM-dd HH:mm');
+  const hasta = Utilities.parseDate(dia(ev.getEndTime()) + ' 23:59', ZONA, 'yyyy-MM-dd HH:mm');
+  return reservas.getEvents(desde, hasta).map((r) => r.getTitle() + ' (' + fechaCorta(r.getStartTime()) + ' → ' + fechaCorta(r.getEndTime()) + ')');
+}
+
+function fechaCorta(f) {
+  const dias = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const n = parseInt(Utilities.formatDate(f, ZONA, 'u'), 10) % 7;
+  return dias[n] + ' ' + Utilities.formatDate(f, ZONA, 'dd/MM/yyyy');
+}
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function pagina(titulo, cuerpo) {
+  const html = '<!DOCTYPE html><html><head><meta charset="utf-8"><style>' +
+    'body{font-family:Arial,sans-serif;background:#f6efe2;color:#1d3446;margin:0;padding:24px}' +
+    '.c{max-width:460px;margin:30px auto;background:#fff;border-radius:16px;padding:24px;box-shadow:0 4px 18px rgba(0,0,0,.08)}' +
+    'h1{font-size:22px;margin:0 0 14px}.det{background:#f6efe2;padding:12px;border-radius:10px;line-height:1.5}' +
+    '.warn{background:#fdecea;color:#8a2d1c;padding:12px;border-radius:10px}' +
+    'button{border:0;border-radius:24px;padding:13px 24px;font-size:16px;font-weight:bold;color:#fff;cursor:pointer;margin-top:8px}' +
+    '.aceptar{background:#2e7d4f}.rechazar{background:#b5523b}.marca{color:#889;font-size:13px;margin-top:20px}' +
+    '</style></head><body><div class="c"><h1>' + esc(titulo) + '</h1>' + cuerpo +
+    '<p class="marca">Casa Los Tebos · gestión de reservas</p></div></body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle(titulo)
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /** Verifica con Cloudflare que el visitante resolvió el captcha. */

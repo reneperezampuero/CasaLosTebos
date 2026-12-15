@@ -24,5 +24,6 @@ Están al inicio del código en `index.html` (busca `RATE`, `FERIADOS` y `PHONES
 `apps-script/solicitudes.gs` es un script de Google Apps Script. Cuando un visitante pincha
 "Enviar por WhatsApp", el sitio le envía la solicitud y el script crea un evento
 "PENDIENTE – nombre" en el calendario "Solicitudes Los Tebos" y avisa por correo a los administradores.
-Para confirmar una reserva, se cambia el evento al calendario "Reservas Los Tebos".
+El correo y el evento traen los botones **Aceptar reserva** y **Rechazar**: al aceptar (y confirmar),
+la reserva pasa sola al calendario "Reservas Los Tebos" y las fechas se bloquean en el sitio.
 La URL del script se pega en `SOLICITUD_URL` dentro de `index.html`.
