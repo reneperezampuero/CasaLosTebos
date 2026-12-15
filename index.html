@@ -266,7 +266,7 @@ footer b{color:#fff;font-family:Outfit,sans-serif;font-size:20px}
 <section class="band cal-wrap" id="disponibilidad">
   <div class="in">
     <h2>Disponibilidad y reservas</h2>
-    <p class="lead">Precio por noche para la casa completa, hasta 8 personas. Estadía mínima de 2 noches. Check-in durante la mañana, en horario a coordinar, y check-out hasta las 12:00.</p>
+    <p class="lead">Precio por noche para la casa completa, hasta 8 personas. Estadía mínima de 2 noches en temporada baja y de 5 noches en temporada alta. Check-in durante la mañana, en horario a coordinar, y check-out hasta las 12:00.</p>
     <div class="prices" id="prices"></div>
     <p class="note refnote">Los valores son referenciales. En algunos casos ofrecemos promociones y precios especiales: escríbenos y conversemos.</p>
     <details class="ferd"><summary>Cómo cobramos los feriados y fines de semana largos</summary>
@@ -378,7 +378,7 @@ const FERIADOS=[
  ['2027-10-11','Encuentro de Dos Mundos'],['2027-10-31','Iglesias Evangélicas'],['2027-11-01','Todos los Santos'],
  ['2027-12-08','Inmaculada Concepción'],['2027-12-25','Navidad']];
 const MAX_GUESTS=8;
-const MIN_NIGHTS=2;
+const MIN_NIGHTS={baja:2,alta:5};  // si la estadía incluye noches de temporada alta, se exige el mínimo de alta
 
 const rooms=[
   {t:'Living y comedor',d:'Ventanales de piso a techo con vista al mar y salida a la terraza.',i:'living-sofa-vista-mar'},
@@ -453,7 +453,7 @@ $('#dist').innerHTML=`<h3>Caminando</h3>${bars(walk,30)}<h3>En auto</h3>${bars(c
 $('#g').innerHTML=Array.from({length:MAX_GUESTS},(_,i)=>`<option${i===3?' selected':''}>${i+1}</option>`).join('');
 $('#phoneTxt').textContent=PHONES.map(p=>p[1]).join(' · ');$('#phoneFoot').textContent=PHONES.map(p=>p[1]).join(' · ');
 $('#waBtns').innerHTML=PHONES.map((p,i)=>`<a class="btn${i?' ghost sm':''} wa" href="#" target="_blank" rel="noopener" aria-disabled="true" data-n="${p[0]}">${i?'WhatsApp '+p[1]:'Enviar por WhatsApp'}</a>`).join('');
-$('#prices').innerHTML=[['Temporada alta','Navidad, Año Nuevo, enero y febrero',RATE.alta,1],['Feriados y fines de semana largos','Noche de regalo en los fines de semana largos',RATE.festivo],['Temporada baja','Resto del año',RATE.baja]].map(([t,d,v,h])=>`<div class="price${h?' hi':''}"><b>${t}</b><em>${fmt(v)}</em><span>${d} · por noche</span></div>`).join('');
+$('#prices').innerHTML=[['Temporada alta','Navidad, Año Nuevo, enero y febrero · mínimo 5 noches',RATE.alta,1],['Feriados y fines de semana largos','Noche de regalo en los fines de semana largos',RATE.festivo],['Temporada baja','Resto del año · mínimo 2 noches',RATE.baja]].map(([t,d,v,h])=>`<div class="price${h?' hi':''}"><b>${t}</b><em>${fmt(v)}</em><span>${d} · por noche</span></div>`).join('');
 
 // ---------- fechas ----------
 const pad=n=>String(n).padStart(2,'0');
@@ -554,7 +554,8 @@ function update(){
   if(!selB){s.innerHTML=`<div class="big">Llegada: ${nice(parse(selA))}</div><p>Ahora toca el día de salida.</p>`;return}
   const a=parse(selA),b=parse(selB),n=Math.round((b-a)/864e5);
   const g=$('#g').value,name=$('#name').value.trim(),note=$('#note').value.trim();
-  const warn=n<MIN_NIGHTS?`<p class="err">La estadía mínima es de ${MIN_NIGHTS} noches.</p>`:'';
+  const alta=Array.from({length:n},(_,i)=>addD(a,i)).some(isHigh),minN=alta?MIN_NIGHTS.alta:MIN_NIGHTS.baja;
+  const warn=n<minN?`<p class="err">La estadía mínima es de ${minN} noches${alta?' en temporada alta':''}.</p>`:'';
   let tot=0;const cnt={};
   const stay=Array.from({length:n},(_,i)=>iso(addD(a,i)));
   for(const x of stay){const [k,v]=rateOf(parse(x),stay);tot+=v;cnt[k]=(cnt[k]||0)+1}
